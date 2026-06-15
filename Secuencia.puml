@@ -1,0 +1,52 @@
+@startuml
+
+actor Usuario
+
+participant "Interfaz" as UI
+participant "Controlador" as C
+participant "Servicios (Agua/Luz/Gas)" as S
+participant "IVA y Cargos" as I
+
+Usuario -> UI : Ingresar consumos
+activate UI
+
+UI -> C : Enviar datos
+activate C
+
+C -> C : Validar datos numéricos
+activate C
+deactivate C
+
+C --> UI : Datos válidos
+
+C -> S : Calcular servicios
+activate S
+S --> C : Valores calculados
+deactivate S
+
+C -> I : Calcular IVA
+activate I
+
+C -> I : Aplicar cargo de aseo
+I --> C : Valores adicionales
+deactivate I
+
+C -> C : Calcular total
+activate C
+deactivate C
+
+C -> UI : Mostrar resultados
+deactivate C
+
+deactivate UI
+
+Usuario -> UI : Limpiar formulario
+activate UI
+
+UI -> C : Reiniciar datos
+activate C
+deactivate C
+
+deactivate UI
+
+@enduml

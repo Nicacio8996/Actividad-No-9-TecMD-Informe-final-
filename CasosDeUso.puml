@@ -1,0 +1,55 @@
+@startuml
+
+left to right direction
+
+actor Usuario
+
+rectangle "Sistema de Facturación UNIR S.A." {
+
+  (Ingresar consumo energía) as UC1
+  (Ingresar consumo agua) as UC2
+  (Ingresar consumo gas) as UC3
+
+  (Validar datos numéricos) as UC4
+
+  (Calcular energía eléctrica) as UC5
+  (Calcular agua) as UC6
+  (Calcular gas) as UC7
+
+  (Calcular IVA) as UC8
+  (Aplicar cargo de aseo) as UC9
+
+  (Calcular total a pagar) as UC10
+
+  (Visualizar resultados) as UC11
+  (Limpiar formulario) as UC12
+}
+
+' Actor
+Usuario --> UC1
+Usuario --> UC2
+Usuario --> UC3
+Usuario --> UC11
+Usuario --> UC12
+
+' Validación obligatoria
+UC1 ..> UC4 : <<include>>
+UC2 ..> UC4 : <<include>>
+UC3 ..> UC4 : <<include>>
+
+' Cálculos por servicio
+UC5 ..> UC8 : <<include>>
+UC6 ..> UC8 : <<include>>
+UC7 ..> UC8 : <<include>>
+
+' Totalización
+UC5 ..> UC10 : <<include>>
+UC6 ..> UC10 : <<include>>
+UC7 ..> UC10 : <<include>>
+UC8 ..> UC10 : <<include>>
+UC9 ..> UC10 : <<include>>
+
+' Visualización
+UC10 ..> UC11 : <<include>>
+
+@enduml

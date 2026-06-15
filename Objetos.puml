@@ -1,0 +1,42 @@
+@startuml
+
+object energia1 {
+  consumo = 120
+  tarifa = 536
+  subtotal = 64320
+  total = 76540.8
+}
+
+object agua1 {
+  consumo = 15
+  tarifa = 730
+  subtotal = 10950
+  total = 13030.5
+}
+
+object gas1 {
+  consumo = 8
+  tarifa = 710
+  subtotal = 5680
+  total = 6759.2
+}
+
+object cargoAseo1 {
+  valorFijo = 5000
+  total = 5950
+}
+
+object factura {
+  totalEnergia = 76540.8
+  totalAgua = 13030.5
+  totalGas = 6759.2
+  totalCargoAseo = 5950
+  totalPagar = 102280.5
+}
+
+energia1 --> factura
+agua1 --> factura
+gas1 --> factura
+cargoAseo1 --> factura
+
+@enduml

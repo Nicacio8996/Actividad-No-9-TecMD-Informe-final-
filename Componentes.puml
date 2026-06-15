@@ -1,0 +1,24 @@
+@startuml
+
+package "Sistema Facturación UNIR S.A." {
+
+  [Interfaz Gráfica Usuario] as UI
+  [Controlador Facturación] as Controller
+  [Módulo Energía] as Energia
+  [Módulo Agua] as Agua
+  [Módulo Gas] as Gas
+  [Módulo IVA y Cargos] as Impuestos
+  [Validador de Datos] as Validator
+  [Generador de Reporte] as Reporte
+
+}
+
+UI --> Controller
+Controller --> Energia
+Controller --> Agua
+Controller --> Gas
+Controller --> Impuestos
+Controller --> Validator
+Controller --> Reporte
+
+@enduml

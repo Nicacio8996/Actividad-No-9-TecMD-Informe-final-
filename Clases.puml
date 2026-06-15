@@ -1,0 +1,87 @@
+@startuml
+
+' =========================
+' CLASE BASE (ABSTRACCIÓN)
+' =========================
+abstract class Servicio {
+  # valor : double
+  + Servicio(valor : double)
+  + tipoServicio() : String
+  + getValor() : double
+}
+
+' =========================
+' HERENCIA
+' =========================
+class Luz {
+  + Luz(valor : double)
+  + tipoServicio() : String
+}
+
+class Agua {
+  + Agua(valor : double)
+  + tipoServicio() : String
+}
+
+class Gas {
+  + Gas(valor : double)
+  + tipoServicio() : String
+}
+
+' =========================
+' CARGOS ADICIONALES
+' =========================
+class CargoAdicional {
+  - ASEO : double
+  + calcularIVA(valor : double, porcentaje : double) : double
+  + getAseo() : double
+}
+
+' =========================
+' FACTURA
+' =========================
+class Factura {
+  - totalLuz : double
+  - totalAgua : double
+  - totalGas : double
+  - totalGeneral : double
+
+  + calcularTotal() : double
+}
+
+' =========================
+' INTERFAZ GRÁFICA
+' =========================
+class VentanaPrincipal {
+  + btnCalcularActionPerformed()
+  + btnLimpiarActionPerformed()
+}
+
+' =========================
+' CONTROLADOR
+' =========================
+class FacturaController {
+  + validarDatos()
+  + calcularFactura()
+  + mostrarResultados()
+  + limpiarCampos()
+}
+
+' =========================
+' RELACIONES
+' =========================
+Servicio <|-- Luz
+Servicio <|-- Agua
+Servicio <|-- Gas
+
+FacturaController --> Servicio
+FacturaController --> CargoAdicional
+FacturaController --> Factura
+
+VentanaPrincipal --> FacturaController
+
+Factura --> Luz
+Factura --> Agua
+Factura --> Gas
+
+@enduml
