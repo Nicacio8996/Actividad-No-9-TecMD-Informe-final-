@@ -77,4 +77,4 @@ El proyecto contiene los siguientes diagramas desarrollados en PlantUML:
 
 **Adriano Figueroa Albarracín**
 
-Universidad Minuto de Dios – UNIMINUTO
+Universidad Minuto de Dios – TecMD.
